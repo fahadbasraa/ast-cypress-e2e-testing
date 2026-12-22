@@ -49,9 +49,16 @@ Every test uses `cy.visit()`, `cy.get()` and `cy.should()`.
 - Username: `standard_user`
 - Password: `secret_sauce`
 
-## Task 2 reflection (write this yourself, 4-6 sentences)
-Describe one thing you found difficult and how you solved it — for example choosing stable selectors,
-or waiting for the page after login. This must be in your own words for the submission.
+## Task 2 reflection
+
+While building the Task 2 assertions, I hit a failing test that confused me at first: my `have.attr`
+assertion on the shopping-cart link kept timing out even though the element was clearly visible on the
+page. Instead of guessing, I read the Cypress error message carefully — it said the element had no `href`
+attribute at all, so my assumption about the page's markup had been wrong. I looked at how SauceDemo
+structures its elements and found it provides dedicated `data-test` attributes specifically for automated
+testing. I changed the assertion to check `data-test` instead of `href`, and the test passed. The lesson I
+took away is to anchor assertions on stable, test-friendly attributes and to trust the actual error message
+rather than assume why a test is failing.
 
 ## Folder structure
 ```
